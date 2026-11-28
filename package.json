@@ -4,7 +4,7 @@
   "description": "Serwis integracyjny odbierający webhooki, analizujacy treść przez Gemini API i zapisujacy wyniki w SQLite",
   "main": "index.js",
   "scripts": {
-    "start": "node node.js"
+    "start": "node index.js"
   },
   "keywords": [],
   "author": "",
