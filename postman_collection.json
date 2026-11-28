@@ -1,0 +1,103 @@
+{
+  "info": {
+    "name": "AI Webhook Service API",
+    "description": "Collection for testing incoming webhooks with Google Gemini AI categorization and SQLite ticket retrieval.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Create Ticket via Webhook (Valid)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"source\": \"web_form\",\n  \"text\": \"Hello, since this morning I cannot log into the customer dashboard, it throws a 503 error.\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/webhook",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["webhook"]
+        }
+      }
+    },
+    {
+      "name": "Create Ticket via Webhook (400 Validation Error)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"source\": \"web_form\",\n  \"text\": \"Hi\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/webhook",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["webhook"]
+        }
+      }
+    },
+    {
+      "name": "Get All Tickets",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/tickets",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["tickets"]
+        }
+      }
+    },
+    {
+      "name": "Get Tickets Filtered by Category",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/tickets?category=Bug",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["tickets"],
+          "query": [
+            {
+              "key": "category",
+              "value": "Bug"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
