@@ -108,8 +108,38 @@ app.post('/webhook', async (req, res) => {
     }
 })
 
+app.get('/tickets', (req, res) =>{
+    try {
+        const {category} = req.query;
 
+        let tickets;
 
+        if(category){
+            const stmt = db.prepare(`
+                SELECT * FROM tickets
+                WHERE category = ?
+                ORDER BY created_at DESC
+            `);
+            tickets = stmt.all(category);
+        } else{
+            const stmt = db.prepare(`
+                SELECT * FROM tickets
+                ORDER BY created_at DESC
+            `);
+            tickets = stmt.all();
+        }
+
+        return res.status(200).json({
+            count: tickets.length,
+            tickets
+        });
+    } catch(error){
+        console.error("Error fetching tickets:", error.message);
+        return res.status(500).json({
+            error: 'Internal servererror while fetching tickets from database'
+        });
+    }
+});
 
 
 app.listen(PORT, () => {
