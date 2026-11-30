@@ -58,7 +58,7 @@ cp .env.example .env
 ```env
 PORT=3000
 GEMINI_API_KEY=your_api_key_here
-GEMINI_MODEL=gemini-2.5-flash-lite
+GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
 ### 3. Run the server
